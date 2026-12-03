@@ -30,22 +30,20 @@
     {% paginate target_collection.products by section.settings.products_per_page %}
     <div class="bs-shop-layout{% unless section.settings.show_sidebar %} bs-shop-layout--full{% endunless %}">
       {% if section.settings.show_sidebar %}<aside class="bs-shop-sidebar">
-        <span class="bs-shop-sidebar__leaf" aria-hidden="true">
-          <svg viewBox="0 0 90 90" width="90" height="90" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M55 8c6 12 4 25-6 33-8-9-8-22 6-33Z"/>
-            <path d="M55 8c-2 14-3 23-6 33M76 22c-10-4-20-1-24 9 9 5 20 2 24-9Z"/>
-            <circle cx="62" cy="52" r="5"/><circle cx="72" cy="50" r="5"/><circle cx="67" cy="60" r="5"/><circle cx="77" cy="58" r="5"/><circle cx="72" cy="68" r="5"/>
-            <path d="M49 41c4 3 10 5 16 6"/>
-          </svg>
-        </span>
+        <div class="bs-shop-sidebar__vineyard" aria-hidden="true">
+          <img src="{{ 'bs-footer.png' | asset_url }}" alt="" width="320" height="90" loading="lazy">
+        </div>
         <details open class="bs-shop-filters">
           <summary>
             <div class="bs-shop-filters__head">
               <span class="bs-shop-filters__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8.5v6.5l-4 2v-8.5L3 4Z"/></svg>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10c0 4-2 7.5-5 8-3-.5-5-4-5-8Z"/><path d="M12 11v8M8 22h8M7.5 6.5h9"/></svg>
               </span>
-              <div>
-                <h2>{{ section.settings.sidebar_heading | escape }}</h2>
+              <div class="bs-shop-filters__titles">
+                <div class="bs-shop-filters__title-row">
+                  <h2>{{ section.settings.sidebar_heading | escape }}</h2>
+                  <a class="bs-shop-filters__reset-top" href="{{ routes.all_products_collection_url }}">Reset All</a>
+                </div>
                 <p class="bs-shop-filters__subtitle">Refine your selection</p>
               </div>
             </div>
@@ -63,44 +61,17 @@
               </form>
             {% endif %}
 
-            {%- assign has_collection_chip = false -%}
-            {%- if target_collection != blank and target_collection.handle != 'all' -%}
-              {%- assign has_collection_chip = true -%}
-            {%- endif -%}
-            {% if has_collection_chip or active_filter_count > 0 %}
-              <div class="bs-selected-filters">
-                <div class="bs-selected-filters__top">
-                  <span>Selected Filters</span>
-                  <a href="{{ routes.all_products_collection_url }}">Clear all</a>
-                </div>
-                <div class="bs-selected-filters__chips">
-                  {% if has_collection_chip %}
-                    <a class="bs-selected-chip" href="{{ routes.all_products_collection_url }}"><span>{{ target_collection.title | escape }}</span><span aria-hidden="true">×</span></a>
-                  {% endif %}
-                  {% for filter in target_collection.filters %}
-                    {% for value in filter.active_values %}
-                      <a class="bs-selected-chip" href="{{ value.url_to_remove }}"><span>{{ value.label | escape }}</span><span aria-hidden="true">×</span></a>
-                    {% endfor %}
-                    {% if filter.type == 'price_range' %}
-                      {% if filter.min_value.value != nil or filter.max_value.value != nil %}
-                        <a class="bs-selected-chip" href="{{ filter.url_to_remove }}"><span>{{ filter.min_value.value | default: 0 | money }} – {{ filter.max_value.value | default: filter.range_max | money }}</span><span aria-hidden="true">×</span></a>
-                      {% endif %}
-                    {% endif %}
-                  {% endfor %}
-                </div>
-              </div>
-            {% endif %}
-
-            {% if section.blocks.size > 0 %}
+            {% if collections.size > 0 or section.blocks.size > 0 %}
               <details open class="bs-filter-accordion bs-shop-sidebar__categories">
                 <summary>
                   <span class="bs-filter-accordion__label">
-                    <svg class="bs-filter-accordion__icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+                    <svg class="bs-filter-accordion__icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v3l2.5 3v13a1 1 0 0 1-1 1H8.5a1 1 0 0 1-1-1V8L10 5V2Z"/><path d="M7.5 13h9"/></svg>
                     <span>Category</span>
                   </span>
                   <svg class="bs-filter-accordion__chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </summary>
                 <div class="bs-filter-accordion__content">
+                  {%- assign rendered_handles = ',' -%}
                   {% for block in section.blocks %}
                     {%- liquid
                       assign linked_collection = block.settings.collection
@@ -110,8 +81,11 @@
                       assign link_label = block.settings.label | default: linked_collection.title
                       assign link_url = block.settings.link | default: linked_collection.url
                       assign is_cat_active = false
-                      if linked_collection != blank and target_collection.handle == linked_collection.handle
-                        assign is_cat_active = true
+                      if linked_collection != blank
+                        assign rendered_handles = rendered_handles | append: linked_collection.handle | append: ','
+                        if target_collection.handle == linked_collection.handle
+                          assign is_cat_active = true
+                        endif
                       endif
                     -%}
                     {% if link_url != blank %}
@@ -121,6 +95,18 @@
                         {% if section.settings.show_counts and linked_collection != blank %}<small class="bs-filter-badge">{{ linked_collection.all_products_count }}</small>{% endif %}
                       </a>
                     {% endif %}
+                  {% endfor %}
+                  {% for store_col in collections %}
+                    {%- assign col_token = ',' | append: store_col.handle | append: ',' -%}
+                    {%- unless store_col.handle == 'frontpage' or store_col.handle == 'all' or rendered_handles contains col_token -%}
+                      {%- assign is_cat_active = false -%}
+                      {%- if target_collection.handle == store_col.handle -%}{%- assign is_cat_active = true -%}{%- endif -%}
+                      <a class="bs-filter-cat-row{% if is_cat_active %} is-active{% endif %}" href="{{ store_col.url }}"{% if is_cat_active %} aria-current="page"{% endif %}>
+                        <span class="bs-filter-check" aria-hidden="true">{% if is_cat_active %}<svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg>{% endif %}</span>
+                        <span class="bs-filter-cat-label">{{ store_col.title | escape }}</span>
+                        {% if section.settings.show_counts %}<small class="bs-filter-badge">{{ store_col.all_products_count }}</small>{% endif %}
+                      </a>
+                    {%- endunless -%}
                   {% endfor %}
                 </div>
               </details>
@@ -134,6 +120,10 @@
                     assign is_open = false
                     if filter.type == 'price_range' or filter_key contains 'availab' or filter.active_values.size > 0
                       assign is_open = true
+                    endif
+                    assign display_filter_label = filter.label
+                    if filter.type == 'price_range' and filter_key == 'price'
+                      assign display_filter_label = 'Price Range'
                     endif
                   -%}
                   <details class="bs-filter-accordion"{% if is_open %} open{% endif %}>
@@ -149,16 +139,18 @@
                           <svg class="bs-filter-accordion__icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v3l2.5 3v13a1 1 0 0 1-1 1H8.5a1 1 0 0 1-1-1V8L10 5V2Z"/><path d="M7.5 13h9"/></svg>
                         {% elsif filter_key contains 'wine' or filter_key contains 'type' or filter_key contains 'style' %}
                           <svg class="bs-filter-accordion__icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10c0 4-2 7.5-5 8-3-.5-5-4-5-8Z"/><path d="M12 11v8M8 22h8"/></svg>
+                        {% elsif filter_key contains 'rating' or filter_key contains 'star' %}
+                          <svg class="bs-filter-accordion__icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3 6.3 7 .9-5.1 5 .9 7-5.8-3.3L6.2 21l.9-6.8L2 9.2l7-.9Z"/></svg>
                         {% else %}
                           <svg class="bs-filter-accordion__icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="2.2"/><circle cx="15" cy="9" r="2.2"/><circle cx="12" cy="14" r="2.2"/><circle cx="9" cy="18" r="2"/><circle cx="15" cy="18" r="2"/><path d="M12 3v3"/></svg>
                         {% endif %}
-                        <span>{{ filter.label | escape }}</span>
+                        <span>{{ display_filter_label | escape }}</span>
                       </span>
                       <svg class="bs-filter-accordion__chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                     </summary>
                     <div class="bs-filter-accordion__content">
                       <fieldset class="bs-filter">
-                        <legend class="bs-sr-only">{{ filter.label | escape }}</legend>
+                        <legend class="bs-sr-only">{{ display_filter_label | escape }}</legend>
                         {% case filter.type %}
                           {% when 'list', 'boolean' %}
                             {% for value in filter.values %}
@@ -211,10 +203,11 @@
               {% endif %}
               {% if section.settings.enable_filtering and target_collection.filters.size > 0 %}
                 <button class="bs-button bs-filter-apply" type="submit">
+                  <svg class="bs-filter-apply__funnel" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 8.5v6.5l-4 2v-8.5L3 4Z"/></svg>
                   <span>{{ section.settings.apply_label | escape }}</span>
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  <svg class="bs-filter-apply__arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
                 </button>
-                <a class="bs-filter-reset" href="{{ target_collection.url | default: request.path }}">{{ section.settings.reset_label | escape }}</a>
+                <a class="bs-filter-reset" href="{{ target_collection.url | default: request.path }}">Clear All Filters</a>
               {% endif %}
             </form>
           </div>
