@@ -23,7 +23,7 @@
     endif
   endfor
 -%}
-<bottle-catalog data-bs-mobile-toolbar="{{ settings.bottle_catalog_mobile_toolbar }}" data-bs-mobile-layout="grid" class="bs bs-shop" style="{% render 'bottle-vars', section: section %} --bs-mobile-grid-columns: {{ settings.bottle_catalog_mobile_grid_columns | default: '2' }}; --bs-shop-columns: {{ section.settings.columns }}; --bs-card-title-size: {{ section.settings.card_title_size }}px; --bs-card-image-fit: {{ section.settings.image_fit }}; --bs-card-bg: {{ section.settings.card_color }}; --bs-card-ink: {{ section.settings.card_text_color }}; --bs-card-texture: {% if section.settings.card_texture %}url('{{ 'bs-parchment.png' | asset_url }}'){% else %}none{% endif %}; --bs-sidebar-width: {{ section.settings.sidebar_width }}px;">
+<bottle-catalog data-bs-mobile-toolbar="{{ settings.bottle_catalog_mobile_toolbar }}" data-bs-mobile-layout="grid" class="bs bs-shop" style="{% render 'bottle-vars', section: section %} --bs-mobile-grid-columns: {{ settings.bottle_catalog_mobile_grid_columns | default: '2' }}; --bs-shop-columns: {{ section.settings.columns | default: 3 }}; --bs-list-columns: {{ section.settings.list_columns | default: 2 }}; --bs-card-title-size: {{ section.settings.card_title_size }}px; --bs-card-image-fit: {{ section.settings.image_fit }}; --bs-card-bg: {{ section.settings.card_color }}; --bs-card-ink: {{ section.settings.card_text_color }}; --bs-card-texture: {% if section.settings.card_texture %}url('{{ 'bs-parchment.png' | asset_url }}'){% else %}none{% endif %}; --bs-sidebar-width: {{ section.settings.sidebar_width }}px;">
   <div class="bs-inner">
     {% if section.settings.show_categories %}<nav class="bs-shop-tabs" aria-label="{{ section.settings.category_label | escape }}"><a class="bs-shop-category{% if target_collection.handle == 'all' %} is-active{% endif %}" href="{{ routes.all_products_collection_url }}"{% if target_collection.handle == 'all' %} aria-current="page"{% endif %}>{{ section.settings.all_label | escape }}{% if section.settings.show_counts %}<span>{{ collections.all.all_products_count }}</span>{% endif %}</a>{% for block in section.blocks %}<div {{ block.shopify_attributes }}>{% render 'bottle-collection-link', block: block, collection: target_collection, show_count: section.settings.show_counts %}</div>{% endfor %}</nav>{% endif %}
     {% if settings.bottle_catalog_mobile_toolbar %}{% render 'bottle-mobile-catalog-toolbar', collection: target_collection, section: section, active_filter_count: active_filter_count %}{% endif %}
@@ -454,19 +454,28 @@
       "type": "range",
       "id": "products_per_page",
       "label": "Products per page",
-      "min": 6,
+      "min": 2,
       "max": 48,
-      "step": 3,
+      "step": 1,
       "default": 9
     },
     {
       "type": "range",
       "id": "columns",
-      "label": "Wide desktop product columns",
-      "min": 2,
-      "max": 4,
+      "label": "Desktop grid cards per row",
+      "min": 1,
+      "max": 6,
       "step": 1,
       "default": 3
+    },
+    {
+      "type": "range",
+      "id": "list_columns",
+      "label": "Desktop list cards per row",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 2
     },
     {
       "type": "range",
