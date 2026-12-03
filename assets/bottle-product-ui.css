@@ -63,8 +63,8 @@ bottle-catalog { display: block; }
   .bs-catalog-filter small { position: absolute; top: 0; right: 0; padding: 2px 4px; border-radius: 9px; font-size: 10px; background: var(--bs-accent); color: #15120e; }
   .bs-filter-dialog { inset: 0 0 0 auto; width: min(94vw,420px); height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; border-radius: 12px 0 0 12px; }
   .bs-filter-dialog .bs-ui-dialog__header { position: sticky; top: 0; z-index: 1; background: var(--bs-bg,#15120e); }
-  .bs-filter-dialog .bs-shop-sidebar { width: 100%; border: 0; border-radius: 0; padding: 0; }
-  .bs-filter-dialog .bs-shop-filters > summary, .bs-filter-dialog .bs-shop-search { display: none; }
+  .bs-filter-dialog .bs-shop-sidebar { width: 100%; border: 0; border-radius: 0; padding: 0; background: transparent; box-shadow: none; }
+  .bs-filter-dialog .bs-shop-sidebar__leaf, .bs-filter-dialog .bs-shop-filters > summary, .bs-filter-dialog .bs-shop-search { display: none; }
   .bs-filter-dialog .bs-shop-filters__body { padding: 0; }
   .bs-filter-dialog .bs-shop-sidebar__categories { margin-top: 0; padding-top: 0; border-top: 0; }
   bottle-catalog[data-bs-mobile-layout='grid'] .bs-product-grid { grid-template-columns: repeat(var(--bs-mobile-grid-columns,2),minmax(0,1fr)); gap: 12px; }

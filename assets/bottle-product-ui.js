@@ -218,8 +218,51 @@
       this.querySelector('.bs-mobile-shop-search input[type="search"]')?.addEventListener('input', () => this.updateClearButton(), options);
       this.mobile.addEventListener('change', () => this.placeSidebar(), options);
       this.dialog?.addEventListener('close', syncScroll, options);
+      this.initPriceWidgets(options);
       this.placeSidebar(); this.updateClearButton();
       this.setAttribute('data-bs-ready', '');
+    }
+    initPriceWidgets(options) {
+      this.querySelectorAll('[data-bs-price-widget]').forEach(widget => {
+        const maxLimit = parseFloat(widget.dataset.max || '0') || 0;
+        const sym = widget.dataset.currency || '$';
+        const slider = widget.querySelector('[data-bs-price-slider]');
+        const readout = widget.querySelector('[data-bs-price-readout]');
+        const rMin = widget.querySelector('[data-bs-range-min]');
+        const rMax = widget.querySelector('[data-bs-range-max]');
+        const iMin = widget.querySelector('[data-bs-input-min]');
+        const iMax = widget.querySelector('[data-bs-input-max]');
+        if (!rMin || !rMax || !iMin || !iMax || !slider) return;
+        const fmt = v => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace(/\.00$/, ''));
+        const paint = (lo, hi) => {
+          const minPct = maxLimit > 0 ? Math.max(0, Math.min(100, (lo / maxLimit) * 100)) : 0;
+          const maxPct = maxLimit > 0 ? Math.max(0, Math.min(100, (hi / maxLimit) * 100)) : 100;
+          slider.style.setProperty('--min-pct', minPct + '%');
+          slider.style.setProperty('--max-pct', maxPct + '%');
+          if (readout) readout.textContent = `${sym}${fmt(lo)} – ${sym}${fmt(hi)}`;
+        };
+        const fromSlider = changed => {
+          let lo = parseFloat(rMin.value) || 0;
+          let hi = parseFloat(rMax.value) || 0;
+          if (changed === rMin && lo > hi) { lo = hi; rMin.value = String(lo); }
+          if (changed === rMax && hi < lo) { hi = lo; rMax.value = String(hi); }
+          iMin.value = lo.toFixed(2);
+          iMax.value = hi.toFixed(2);
+          paint(lo, hi);
+        };
+        const fromInput = () => {
+          let lo = iMin.value === '' ? 0 : Math.max(0, Math.min(maxLimit, parseFloat(iMin.value) || 0));
+          let hi = iMax.value === '' ? maxLimit : Math.max(0, Math.min(maxLimit, parseFloat(iMax.value) || 0));
+          if (lo > hi) { const tmp = lo; lo = hi; hi = tmp; }
+          rMin.value = String(lo);
+          rMax.value = String(hi);
+          paint(lo, hi);
+        };
+        rMin.addEventListener('input', () => fromSlider(rMin), options);
+        rMax.addEventListener('input', () => fromSlider(rMax), options);
+        iMin.addEventListener('input', fromInput, options);
+        iMax.addEventListener('input', fromInput, options);
+      });
     }
     setLayout(layout) {
       this.dataset.bsMobileLayout = layout === 'list' ? 'list' : 'grid';
