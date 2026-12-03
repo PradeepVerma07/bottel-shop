@@ -136,11 +136,15 @@
       const menu = document.getElementById('BottleMobileMenu');
       if (menu) menu.removeAttribute('open');
     }
+    document.querySelectorAll('[data-bs-sort-dropdown][open]').forEach(d => {
+      if (!d.contains(event.target)) d.removeAttribute('open');
+    });
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       const menu = document.getElementById('BottleMobileMenu');
       if (menu?.open) menu.removeAttribute('open');
+      document.querySelectorAll('[data-bs-sort-dropdown][open]').forEach(d => d.removeAttribute('open'));
     }
   });
   const setupMobileMenu = () => {
@@ -205,6 +209,17 @@
       this.addEventListener('click', event => {
         const layoutButton = event.target.closest('[data-bs-catalog-layout]');
         if (layoutButton) { this.setLayout(layoutButton.dataset.bsCatalogLayout); return; }
+        const sortOption = event.target.closest('[data-bs-sort-value]');
+        if (sortOption) {
+          const dropdown = sortOption.closest('[data-bs-sort-dropdown]');
+          const select = dropdown && document.getElementById(dropdown.dataset.bsSelect);
+          if (select) {
+            select.value = sortOption.dataset.bsSortValue;
+            dropdown.removeAttribute('open');
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+          return;
+        }
         if (event.target.closest('[data-bs-open-filters]') && this.dialog) {
           this.sidebar?.querySelector('details')?.setAttribute('open', '');
           this.dialog.showModal(); syncScroll(); return;

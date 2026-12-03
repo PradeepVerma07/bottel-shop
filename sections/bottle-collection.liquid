@@ -214,8 +214,125 @@
         </details>
       </aside>{% endif %}
       <div class="bs-shop-results">
-        <div class="bs-shop-toolbar"><p role="status">{% if paginate.items > 0 %}{{ settings.bottle_collection_showing_label | escape }} {{ paginate.current_offset | plus: 1 }}–{{ paginate.current_offset | plus: target_collection.products.size }} {{ settings.bottle_collection_of_label | escape }} {{ paginate.items }} {{ settings.bottle_collection_results_label | escape }}{% else %}0 {{ settings.bottle_collection_results_label | escape }}{% endif %}</p>
-          {% if section.settings.enable_sorting %}<div class="bs-shop-sort"><label class="bs-sr-only" for="BottleSort-{{ section.id }}">{{ settings.bottle_collection_sort_label | escape }}</label><select id="BottleSort-{{ section.id }}" name="sort_by" form="{{ filter_form }}" data-bs-sort data-bs-form="{{ filter_form }}">{% assign current_sort = target_collection.sort_by | default: target_collection.default_sort_by %}{% for option in target_collection.sort_options %}<option value="{{ option.value | escape }}"{% if option.value == current_sort %} selected{% endif %}>{{ option.name | escape }}</option>{% endfor %}</select>{% unless section.settings.show_sidebar %}<form id="{{ filter_form }}" action="{{ target_collection.url | default: request.path }}" method="get">{% for filter in target_collection.filters %}{% for value in filter.active_values %}<input type="hidden" name="{{ value.param_name }}" value="{{ value.value | escape }}">{% endfor %}{% if filter.type == 'price_range' %}{% if filter.min_value.value != nil %}<input type="hidden" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value | divided_by: 100.0 }}">{% endif %}{% if filter.max_value.value != nil %}<input type="hidden" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value | divided_by: 100.0 }}">{% endif %}{% endif %}{% endfor %}<noscript><button type="submit">{{ section.settings.apply_label | escape }}</button></noscript></form>{% else %}<noscript><button type="submit" form="{{ filter_form }}">{{ section.settings.apply_label | escape }}</button></noscript>{% endunless %}</div>{% endif %}
+        <div class="bs-shop-toolbar">
+          <div class="bs-shop-toolbar__left">
+            <div class="bs-desktop-view-toggle" role="group" aria-label="Product layout view">
+              <button class="bs-view-btn" type="button" data-bs-catalog-layout="grid" aria-label="Grid view" aria-pressed="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.2"/></svg>
+              </button>
+              <button class="bs-view-btn" type="button" data-bs-catalog-layout="list" aria-label="List view" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg>
+              </button>
+            </div>
+            <p role="status">{% if paginate.items > 0 %}{{ settings.bottle_collection_showing_label | escape }} {{ paginate.current_offset | plus: 1 }}–{{ paginate.current_offset | plus: target_collection.products.size }} {{ settings.bottle_collection_of_label | escape }} {{ paginate.items }} {{ settings.bottle_collection_results_label | escape }}{% else %}0 {{ settings.bottle_collection_results_label | escape }}{% endif %}</p>
+          </div>
+          {% if section.settings.enable_sorting %}
+            {%- liquid
+              assign current_sort = target_collection.sort_by | default: target_collection.default_sort_by
+              assign current_sort_label = ''
+              for option in target_collection.sort_options
+                if option.value == current_sort
+                  case option.value
+                    when 'most-relevant'
+                      assign current_sort_label = 'Most Relevant'
+                    when 'created-descending'
+                      assign current_sort_label = 'Newest Arrivals'
+                    when 'price-ascending'
+                      assign current_sort_label = 'Price: Low to High'
+                    when 'price-descending'
+                      assign current_sort_label = 'Price: High to Low'
+                    when 'best-selling'
+                      assign current_sort_label = 'Best Selling'
+                    else
+                      assign current_sort_label = option.name
+                  endcase
+                endif
+              endfor
+              if current_sort_label == blank
+                assign current_sort_label = target_collection.sort_options.first.name | default: 'Most Relevant'
+              endif
+            -%}
+            <div class="bs-shop-sort">
+              <span class="bs-shop-sort__label">Sort by:</span>
+              <label class="bs-sr-only" for="BottleSort-{{ section.id }}">{{ settings.bottle_collection_sort_label | escape }}</label>
+              <select id="BottleSort-{{ section.id }}" class="bs-sr-only" name="sort_by" form="{{ filter_form }}" data-bs-sort data-bs-form="{{ filter_form }}">
+                {% for option in target_collection.sort_options %}
+                  <option value="{{ option.value | escape }}"{% if option.value == current_sort %} selected{% endif %}>{{ option.name | escape }}</option>
+                {% endfor %}
+              </select>
+              <details class="bs-sort-dropdown" data-bs-sort-dropdown data-bs-select="BottleSort-{{ section.id }}">
+                <summary class="bs-sort-trigger">
+                  <span class="bs-sort-trigger__icon" aria-hidden="true">
+                    {% if current_sort == 'created-descending' or current_sort == 'created-ascending' %}
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    {% elsif current_sort == 'price-ascending' %}
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+                    {% elsif current_sort == 'price-descending' %}
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+                    {% elsif current_sort == 'best-selling' %}
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3 6.3 7 .9-5.1 5 .9 7-5.8-3.3L6.2 21l.9-6.8L2 9.2l7-.9Z"/></svg>
+                    {% else %}
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3Z"/><path d="m5 17 .8 1.8L7.5 19.5l-1.7.7L5 22l-.8-1.8-1.7-.7 1.7-.7L5 17ZM19 14l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6.6-1.4Z"/></svg>
+                    {% endif %}
+                  </span>
+                  <span class="bs-sort-trigger__text">{{ current_sort_label | escape }}</span>
+                  <svg class="bs-sort-trigger__chevron" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <div class="bs-sort-menu" role="listbox" aria-label="{{ settings.bottle_collection_sort_label | escape }}">
+                  {% for option in target_collection.sort_options %}
+                    {%- liquid
+                      assign opt_label = option.name
+                      case option.value
+                        when 'most-relevant'
+                          assign opt_label = 'Most Relevant'
+                        when 'created-descending'
+                          assign opt_label = 'Newest Arrivals'
+                        when 'price-ascending'
+                          assign opt_label = 'Price: Low to High'
+                        when 'price-descending'
+                          assign opt_label = 'Price: High to Low'
+                        when 'best-selling'
+                          assign opt_label = 'Best Selling'
+                      endcase
+                    -%}
+                    <button type="button" role="option" class="bs-sort-option{% if option.value == current_sort %} is-active{% endif %}" data-bs-sort-value="{{ option.value | escape }}" aria-selected="{% if option.value == current_sort %}true{% else %}false{% endif %}">
+                      <span class="bs-sort-option__icon" aria-hidden="true">
+                        {% if option.value == 'created-descending' or option.value == 'created-ascending' %}
+                          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                        {% elsif option.value == 'price-ascending' %}
+                          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+                        {% elsif option.value == 'price-descending' %}
+                          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+                        {% elsif option.value == 'best-selling' %}
+                          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3 6.3 7 .9-5.1 5 .9 7-5.8-3.3L6.2 21l.9-6.8L2 9.2l7-.9Z"/></svg>
+                        {% else %}
+                          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3Z"/></svg>
+                        {% endif %}
+                      </span>
+                      <span class="bs-sort-option__label">{{ opt_label | escape }}</span>
+                      {% if option.value == current_sort %}
+                        <svg class="bs-sort-option__check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>
+                      {% endif %}
+                    </button>
+                  {% endfor %}
+                </div>
+              </details>
+              {% unless section.settings.show_sidebar %}
+                <form id="{{ filter_form }}" action="{{ target_collection.url | default: request.path }}" method="get">
+                  {% for filter in target_collection.filters %}
+                    {% for value in filter.active_values %}<input type="hidden" name="{{ value.param_name }}" value="{{ value.value | escape }}">{% endfor %}
+                    {% if filter.type == 'price_range' %}
+                      {% if filter.min_value.value != nil %}<input type="hidden" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value | divided_by: 100.0 }}">{% endif %}
+                      {% if filter.max_value.value != nil %}<input type="hidden" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value | divided_by: 100.0 }}">{% endif %}
+                    {% endif %}
+                  {% endfor %}
+                  <noscript><button type="submit">{{ section.settings.apply_label | escape }}</button></noscript>
+                </form>
+              {% else %}
+                <noscript><button type="submit" form="{{ filter_form }}">{{ section.settings.apply_label | escape }}</button></noscript>
+              {% endunless %}
+            </div>
+          {% endif %}
         </div>
         <div class="bs-active-filters">{% for filter in target_collection.filters %}{% for value in filter.active_values %}<a href="{{ value.url_to_remove }}">{{ filter.label | escape }}: {{ value.label | escape }} <span aria-hidden="true">×</span></a>{% endfor %}{% endfor %}</div>
         {% assign reset_link = target_collection.url | default: routes.all_products_collection_url %}
