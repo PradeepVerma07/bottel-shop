@@ -19,7 +19,7 @@
   endif
   assign raw_title = card_product.title | strip
   assign display_title = raw_title
-  assign max_desc_chars = description_max_chars | default: 90
+  assign max_desc_chars = description_max_chars | default: 160
   assign raw_desc = card_product.description | strip_html | strip_newlines | strip
   if raw_desc.size > max_desc_chars
     assign display_desc = raw_desc | slice: 0, max_desc_chars | strip | append: '...'

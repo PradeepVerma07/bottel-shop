@@ -618,45 +618,23 @@
     object-fit: cover !important;
   }
   .bs-shop bottle-catalog[data-bs-mobile-layout='list'] .bs-product-card__info {
-    padding: 16px 16px 14px !important;
-    text-align: left;
-    justify-content: space-between;
+    text-align: left !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
   }
   .bs-shop bottle-catalog[data-bs-mobile-layout='list'] .bs-product-card__category {
-    justify-content: flex-start;
-    margin-bottom: 4px;
+    justify-content: flex-start !important;
+    margin-bottom: clamp(4px, 1.8cqi, 8px) !important;
   }
   .bs-shop bottle-catalog[data-bs-mobile-layout='list'] .bs-product-card__category::before {
-    display: none;
+    display: none !important;
   }
   .bs-shop bottle-catalog[data-bs-mobile-layout='list'] .bs-product-card h3 {
-    text-align: left;
-    font-size: clamp(16px, 1.5vw, 21px) !important;
-    line-height: 1.15;
-    margin-bottom: 6px;
+    text-align: left !important;
   }
   .bs-shop bottle-catalog[data-bs-mobile-layout='list'] .bs-product-card__description {
-    text-align: left;
-    font-size: 12.5px;
-    line-height: 1.38;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    text-align: left !important;
     max-width: 100% !important;
-    margin-bottom: 10px;
-  }
-  .bs-shop bottle-catalog[data-bs-mobile-layout='list'] .bs-product-card__footer {
-    gap: 8px !important;
-    padding-top: 8px !important;
-  }
-  .bs-shop bottle-catalog[data-bs-mobile-layout='list'] .bs-product-card__price {
-    font-size: 20px !important;
-  }
-  .bs-shop bottle-catalog[data-bs-mobile-layout='list'] .bs-product-card .bs-button {
-    min-width: 82px !important;
-    padding: 7px 12px !important;
-    font-size: 12px !important;
   }
 }
 .bs-active-filters { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -748,28 +726,32 @@
   border-radius: 4px;
 }
 .bs-product-card__info {
+  container-type: inline-size;
+  container-name: bs-card;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   text-align: center !important;
   min-width: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
   flex: 1 1 auto !important;
-  padding: 22px 22px 26px !important;
+  padding: clamp(10px, 6cqi, 22px) clamp(8px, 6cqi, 22px) clamp(12px, 6.5cqi, 24px) !important;
   justify-content: flex-start !important;
 }
 .bs-product-card__category {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 12px !important;
+  gap: clamp(6px, 3cqi, 12px) !important;
   width: 100% !important;
-  font-size: 12px !important;
+  font-size: clamp(9px, 3.6cqi, 12px) !important;
   line-height: 1.2 !important;
-  letter-spacing: 0.18em !important;
+  letter-spacing: clamp(0.06em, 0.45cqi, 0.18em) !important;
   font-weight: 700 !important;
   text-transform: uppercase !important;
   color: #9c351b !important;
-  margin: 0 0 10px !important;
+  margin: 0 0 clamp(4px, 2.5cqi, 10px) !important;
 }
 .bs-product-card__category::before,
 .bs-product-card__category::after {
@@ -781,12 +763,12 @@
 }
 .bs-product-card h3 {
   font-family: var(--bs-font-heading, Impact, 'Oswald', 'Anton', sans-serif) !important;
-  font-size: clamp(19px, 2.1vw, 24px) !important;
+  font-size: clamp(13px, 6.8cqi, 24px) !important;
   font-weight: 800 !important;
-  line-height: 1.2 !important;
+  line-height: 1.18 !important;
   text-transform: uppercase !important;
   color: #15110d !important;
-  margin: 0 0 5px !important;
+  margin: 0 0 clamp(3px, 1.5cqi, 6px) !important;
   text-align: center !important;
   white-space: nowrap !important;
   overflow: hidden !important;
@@ -809,60 +791,70 @@
 }
 .bs-product-card__description {
   font-family: var(--bs-font-body, system-ui, sans-serif) !important;
-  font-size: 13.5px !important;
-  line-height: 1.45 !important;
+  font-size: clamp(10.5px, 4.1cqi, 13.5px) !important;
+  line-height: 1.38 !important;
   color: #42382f !important;
-  margin: 0 0 14px !important;
+  margin: 0 0 clamp(8px, 3.8cqi, 14px) !important;
   text-align: center !important;
-  max-width: 95% !important;
+  max-width: 96% !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 3 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-height: calc(1.38em * 3) !important;
 }
 .bs-product-card__footer {
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
   justify-content: space-between !important;
+  flex-wrap: nowrap !important;
   width: 100% !important;
-  gap: 10px !important;
+  gap: clamp(4px, 2.4cqi, 10px) !important;
   margin-top: auto !important;
-  padding-top: 10px !important;
+  padding-top: clamp(6px, 2.8cqi, 10px) !important;
   box-sizing: border-box !important;
 }
 .bs-product-card__price {
   display: inline-flex !important;
-  flex-wrap: wrap !important;
+  flex-wrap: nowrap !important;
   align-items: baseline !important;
   justify-content: flex-start !important;
-  gap: 4px 6px !important;
+  gap: 4px !important;
   margin: 0 !important;
   padding: 0 !important;
   font-family: var(--bs-font-heading, Impact, sans-serif) !important;
-  font-size: 24px !important;
+  font-size: clamp(13px, 6.8cqi, 24px) !important;
   font-weight: 700 !important;
   color: #15110d !important;
   line-height: 1 !important;
   text-align: left !important;
-  flex: 1 1 auto !important;
-  min-width: 0 !important;
+  flex: 0 0 auto !important;
+  min-width: max-content !important;
+  white-space: nowrap !important;
 }
 .bs-product-card__price strong {
   font-weight: 700 !important;
   color: #15110d !important;
+  white-space: nowrap !important;
 }
 .bs-product-card__price s {
-  font-size: 14px !important;
+  font-size: clamp(10px, 3.8cqi, 14px) !important;
   opacity: 0.65 !important;
   font-family: var(--bs-font-body, sans-serif) !important;
   color: #63523f !important;
 }
 .bs-product-card__price > span {
-  font-size: 12px !important;
+  font-size: clamp(9.5px, 3.4cqi, 12px) !important;
   font-family: var(--bs-font-body, sans-serif) !important;
 }
 .bs-product-card__cta {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: flex-end !important;
-  flex: 0 0 auto !important;
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
   margin: 0 !important;
 }
 .bs-product-card__form {
@@ -873,14 +865,14 @@
 }
 .bs-product-card .bs-button {
   width: auto !important;
-  min-width: 95px !important;
-  max-width: 150px !important;
-  min-height: 38px !important;
-  padding: 8px 16px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  min-height: clamp(28px, 11.5cqi, 38px) !important;
+  padding: clamp(5px, 2.2cqi, 8px) clamp(8px, 4.5cqi, 16px) !important;
   margin: 0 !important;
-  border-radius: 8px !important;
+  border-radius: clamp(6px, 2.2cqi, 8px) !important;
   font-family: var(--bs-font-body, sans-serif) !important;
-  font-size: 13px !important;
+  font-size: clamp(9.5px, 3.9cqi, 13px) !important;
   font-weight: 600 !important;
   letter-spacing: 0.02em !important;
   text-transform: capitalize !important;
@@ -891,12 +883,34 @@
   transition: all 0.2s ease !important;
   display: inline-flex !important;
   align-items: center !important;
-  gap: 6px !important;
+  gap: clamp(3px, 1.6cqi, 6px) !important;
 }
 .bs-product-card .bs-button svg {
-  width: 16px;
-  height: 16px;
-  flex-basis: 16px;
+  width: clamp(10px, 4cqi, 16px) !important;
+  height: clamp(10px, 4cqi, 16px) !important;
+  flex-basis: clamp(10px, 4cqi, 16px) !important;
+  flex-shrink: 0 !important;
+}
+@container bs-card (max-width: 225px) {
+  .bs-product-card__category::before,
+  .bs-product-card__category::after {
+    display: none !important;
+  }
+}
+@container bs-card (max-width: 175px) {
+  .bs-product-card .bs-button svg {
+    display: none !important;
+  }
+  .bs-product-card .bs-button {
+    padding: 5px 8px !important;
+    font-size: 10px !important;
+  }
+}
+@container bs-card (max-width: 145px) {
+  .bs-product-card__footer {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+  }
 }
 .bs-product-card .bs-button:disabled,
 .bs-product-card .bs-button[disabled],
@@ -1418,7 +1432,6 @@ bottle-quantity input::-webkit-inner-spin-button { -webkit-appearance: none; }
   .bs-shop .bs-product-card__image,
   .bs-recommendations .bs-product-card__image,
   .bs-new-arrivals .bs-product-card__image { aspect-ratio: 1 / 1 !important; height: auto !important; min-height: unset !important; }
-  .bs-product-card__info { padding: 18px 16px 22px !important; }
   .bs-cart-layout { grid-template-columns: 1fr; }
   .bs-cart-summary { max-width: 600px; width: 100%; margin-left: auto; }
 }
