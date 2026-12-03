@@ -444,7 +444,7 @@
   padding-bottom: 18px;
   font-size: 13.5px;
   position: relative;
-  z-index: 5;
+  z-index: 30;
 }
 .bs-shop-toolbar__left {
   display: flex;
@@ -640,7 +640,7 @@
 .bs-active-filters { display: flex; flex-wrap: wrap; gap: 10px; }
 .bs-active-filters:empty { display: none; }
 .bs-active-filters a { border: 1px solid #d6ad7470; border-radius: 20px; padding: 6px 12px; margin-bottom: 16px; font-size: 12px; }
-.bs-product-grid { display: grid; grid-template-columns: repeat(var(--bs-shop-columns,3),minmax(0,1fr)); gap: 24px; align-items: stretch; }
+.bs-product-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--bs-shop-columns,3),minmax(0,1fr)); gap: 24px; align-items: stretch; }
 .bs-product-card {
   display: flex !important;
   flex-direction: column !important;

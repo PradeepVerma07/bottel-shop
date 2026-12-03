@@ -8,7 +8,7 @@ body:has(.bs-product-media-gallery) .bs-header--overlay { pointer-events: none; 
 body:has(.bs-product-media-gallery) .bs-header--overlay .bs-logo,
 body:has(.bs-product-media-gallery) .bs-header--overlay .bs-header__content { pointer-events: auto; }
 .bs-product-media-gallery .product__media-icon { top: auto; bottom: 16px; right: 16px; left: auto; }
-.bs-image-tools { position: absolute; inset: 12px 12px auto; z-index: 5; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; color: #f4ebd9; font-family: var(--bs-font-body, sans-serif); }
+.bs-image-tools { position: absolute; inset: 12px 12px auto; z-index: 3; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; color: #f4ebd9; font-family: var(--bs-font-body, sans-serif); }
 .bs-image-tools > .bs-product-rating { margin-right: auto; }
 .bs-product-rating { display: inline-flex; align-items: center; gap: 6px; font: 600 14px/1.2 var(--bs-font-body, sans-serif); }
 .bs-product-rating--image { flex-direction: column; min-width: 38px; padding: 7px; border: 1px solid #d6ad7466; border-radius: 7px; background: #15120edb; color: #f4ebd9; }
