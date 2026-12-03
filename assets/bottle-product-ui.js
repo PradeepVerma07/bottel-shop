@@ -231,11 +231,31 @@
         }
       }, options);
       this.querySelector('.bs-mobile-shop-search input[type="search"]')?.addEventListener('input', () => this.updateClearButton(), options);
-      this.mobile.addEventListener('change', () => this.placeSidebar(), options);
+      this.mobile.addEventListener('change', () => { this.placeSidebar(); this.syncStickySidebar(); }, options);
       this.dialog?.addEventListener('close', syncScroll, options);
       this.initPriceWidgets(options);
+      this.initStickySidebar(options);
       this.placeSidebar(); this.updateClearButton();
       this.setAttribute('data-bs-ready', '');
+    }
+    initStickySidebar(options) {
+      if (!this.sidebar) return;
+      window.addEventListener('resize', () => this.syncStickySidebar(), options);
+      if (typeof ResizeObserver !== 'undefined') {
+        this.sidebarObserver = new ResizeObserver(() => this.syncStickySidebar());
+        this.sidebarObserver.observe(this.sidebar);
+      }
+      this.syncStickySidebar();
+    }
+    syncStickySidebar() {
+      if (!this.sidebar) return;
+      if (this.mobile.matches) {
+        this.sidebar.style.removeProperty('--bs-sticky-top');
+        return;
+      }
+      const gap = 20;
+      const top = Math.min(gap, window.innerHeight - this.sidebar.offsetHeight - gap);
+      this.sidebar.style.setProperty('--bs-sticky-top', `${top}px`);
     }
     initPriceWidgets(options) {
       this.querySelectorAll('[data-bs-price-widget]').forEach(widget => {
@@ -295,6 +315,7 @@
       if (button) button.hidden = !form.querySelector('input[type="search"]').value;
     }
     disconnectedCallback() {
+      this.sidebarObserver?.disconnect(); this.sidebarObserver = null;
       this.dialog?.close(); this.abort?.abort(); this.abort = null;
       syncScroll();
     }

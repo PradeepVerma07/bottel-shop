@@ -587,6 +587,11 @@
 }
 
 @media (min-width: 801px) {
+  .bs-shop-sidebar {
+    position: sticky;
+    top: var(--bs-sticky-top, 20px);
+    align-self: start;
+  }
   bottle-catalog.bs-shop[data-bs-mobile-layout='list'] .bs-product-grid {
     grid-template-columns: repeat(var(--bs-list-columns, 2), minmax(0, 1fr)) !important;
     gap: 18px;
