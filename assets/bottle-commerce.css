@@ -587,29 +587,29 @@
 }
 
 @media (min-width: 801px) {
-  .bs-shop bottle-catalog[data-bs-mobile-layout='list'] .bs-product-grid {
+  bottle-catalog.bs-shop[data-bs-mobile-layout='list'] .bs-product-grid {
     grid-template-columns: repeat(var(--bs-list-columns, 2), minmax(0, 1fr)) !important;
     gap: 18px;
   }
-  .bs-shop bottle-catalog[data-bs-mobile-layout='list'] .bs-product-card {
+  bottle-catalog.bs-shop[data-bs-mobile-layout='list'] .bs-product-card {
     display: grid !important;
     grid-template-columns: minmax(130px, 38%) minmax(0, 62%);
     align-items: stretch;
   }
-  .bs-shop bottle-catalog[data-bs-mobile-layout='list'] .bs-product-card__media {
+  bottle-catalog.bs-shop[data-bs-mobile-layout='list'] .bs-product-card__media {
     height: 100%;
     min-height: 185px;
     border-radius: 18px 0 0 18px !important;
     overflow: hidden;
   }
-  .bs-shop bottle-catalog[data-bs-mobile-layout='list'] .bs-product-card__image {
+  bottle-catalog.bs-shop[data-bs-mobile-layout='list'] .bs-product-card__image {
     height: 100% !important;
     min-height: 185px !important;
     aspect-ratio: auto !important;
     border-radius: 18px 0 0 18px !important;
   }
-  .bs-shop bottle-catalog[data-bs-mobile-layout='list'] .bs-product-card__image img,
-  .bs-shop bottle-catalog[data-bs-mobile-layout='list'] .bs-product-card__image svg {
+  bottle-catalog.bs-shop[data-bs-mobile-layout='list'] .bs-product-card__image img,
+  bottle-catalog.bs-shop[data-bs-mobile-layout='list'] .bs-product-card__image svg {
     position: absolute !important;
     inset: 0 !important;
     width: 100% !important;
@@ -617,22 +617,22 @@
     min-height: 100% !important;
     object-fit: cover !important;
   }
-  .bs-shop bottle-catalog[data-bs-mobile-layout='list'] .bs-product-card__info {
+  bottle-catalog.bs-shop[data-bs-mobile-layout='list'] .bs-product-card__info {
     text-align: left !important;
     align-items: flex-start !important;
     justify-content: space-between !important;
   }
-  .bs-shop bottle-catalog[data-bs-mobile-layout='list'] .bs-product-card__category {
+  bottle-catalog.bs-shop[data-bs-mobile-layout='list'] .bs-product-card__category {
     justify-content: flex-start !important;
     margin-bottom: clamp(4px, 1.8cqi, 8px) !important;
   }
-  .bs-shop bottle-catalog[data-bs-mobile-layout='list'] .bs-product-card__category::before {
+  bottle-catalog.bs-shop[data-bs-mobile-layout='list'] .bs-product-card__category::before {
     display: none !important;
   }
-  .bs-shop bottle-catalog[data-bs-mobile-layout='list'] .bs-product-card h3 {
+  bottle-catalog.bs-shop[data-bs-mobile-layout='list'] .bs-product-card h3 {
     text-align: left !important;
   }
-  .bs-shop bottle-catalog[data-bs-mobile-layout='list'] .bs-product-card__description {
+  bottle-catalog.bs-shop[data-bs-mobile-layout='list'] .bs-product-card__description {
     text-align: left !important;
     max-width: 100% !important;
   }
@@ -1426,8 +1426,8 @@ bottle-quantity input::-webkit-inner-spin-button { -webkit-appearance: none; }
 @media (max-width: 1000px) {
   .bs-shop-layout { grid-template-columns: minmax(0,220px) minmax(0,1fr); gap: 20px; }
   .bs-shop-sidebar { padding: 16px; }
-  .bs-shop bottle-catalog[data-bs-mobile-layout='grid'] .bs-product-grid { grid-template-columns: repeat(min(var(--bs-shop-columns,3),2),minmax(0,1fr)); }
-  .bs-shop bottle-catalog[data-bs-mobile-layout='list'] .bs-product-grid { grid-template-columns: 1fr !important; }
+  bottle-catalog.bs-shop[data-bs-mobile-layout='grid'] .bs-product-grid { grid-template-columns: repeat(min(var(--bs-shop-columns,3),2),minmax(0,1fr)); }
+  bottle-catalog.bs-shop[data-bs-mobile-layout='list'] .bs-product-grid { grid-template-columns: 1fr !important; }
   .bs-product-card { padding: 0 !important; }
   .bs-shop .bs-product-card__image,
   .bs-recommendations .bs-product-card__image,
