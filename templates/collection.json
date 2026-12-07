@@ -11,54 +11,89 @@
   "sections": {
     "banner": {
       "type": "bottle-shop-banner",
-      "settings": {}
+      "settings": {
+        "heading": "Shop",
+        "use_collection_title": true,
+        "heading_tag": "h1",
+        "description": "<p>Explore curated wines, spirits, beers, ready-to-drink favourites and giftable picks.</p>",
+        "use_collection_description": false,
+        "use_reference_image": true,
+        "reference_image": "",
+        "image_x": 65,
+        "overlay": 35,
+        "height": 250,
+        "height_mobile": 250,
+        "show_breadcrumbs": true,
+        "home_label": "Home",
+        "breadcrumb_label": "Breadcrumbs",
+        "heading_size": 72,
+        "heading_size_mobile": 44,
+        "background_color": "",
+        "text_color": "",
+        "accent_color": "",
+        "button_color": "",
+        "button_text_color": "",
+        "inherit_body_size": true,
+        "body_size": 16,
+        "padding_top": 30,
+        "padding_bottom": 30
+      }
     },
     "catalog": {
       "type": "bottle-collection",
-      "settings": {
-        "image_fit": "contain"
-      },
       "blocks": {
         "category_1": {
           "type": "category",
           "settings": {
+            "collection": "",
             "label": "Wine",
-            "handle": "wine"
+            "handle": "wine",
+            "link": ""
           }
         },
         "category_2": {
           "type": "category",
           "settings": {
+            "collection": "",
             "label": "Spirits",
-            "handle": "spirits"
+            "handle": "spirits",
+            "link": ""
           }
         },
         "category_3": {
           "type": "category",
           "settings": {
+            "collection": "",
             "label": "Beer",
-            "handle": "beer"
+            "handle": "beer",
+            "link": ""
           }
         },
         "category_4": {
           "type": "category",
           "settings": {
+            "collection": "",
             "label": "Ready to drink",
-            "handle": "ready-to-drink"
+            "handle": "ready-to-drink",
+            "link": ""
           }
         },
         "category_5": {
           "type": "category",
           "settings": {
+            "collection": "",
             "label": "Gifts",
-            "handle": "gifts"
+            "handle": "gifts",
+            "link": ""
           }
         },
         "category_6": {
           "type": "category",
           "settings": {
+            "collection": "",
             "label": "Deals",
-            "handle": "deals"
+            "handle": "deals",
+            "link": ""
           }
         }
       },
@@ -69,7 +104,53 @@
         "category_4",
         "category_5",
         "category_6"
-      ]
+      ],
+      "settings": {
+        "collection": "",
+        "show_categories": true,
+        "category_label": "Categories",
+        "all_label": "All products",
+        "show_counts": true,
+        "show_sidebar": true,
+        "sidebar_heading": "Filter collections",
+        "sidebar_width": 260,
+        "show_search": true,
+        "search_label": "Search",
+        "search_placeholder": "Search products…",
+        "search_button": "Search",
+        "enable_filtering": true,
+        "enable_sorting": true,
+        "apply_label": "Apply filters",
+        "reset_label": "Clear filters",
+        "products_per_page": 24,
+        "columns": 4,
+        "list_columns": 2,
+        "card_title_size": 26,
+        "image_fit": "contain",
+        "show_product_category": true,
+        "show_description": true,
+        "title_max_chars": 22,
+        "description_max_chars": 90,
+        "quick_add": true,
+        "add_label": "Add to cart",
+        "options_label": "Choose options",
+        "sold_out_label": "Sold out",
+        "from_label": "From",
+        "card_color": "#eddfc5",
+        "card_text_color": "#15120e",
+        "card_texture": true,
+        "empty_heading": "No bottles found",
+        "empty_description": "<p>Try clearing your filters or explore another collection.</p>",
+        "background_color": "",
+        "text_color": "",
+        "accent_color": "",
+        "button_color": "",
+        "button_text_color": "",
+        "inherit_body_size": true,
+        "body_size": 16,
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
     }
   },
   "order": [
